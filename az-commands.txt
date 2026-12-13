@@ -1,0 +1,6 @@
+az acr create -g rg-ai-200-dev -n cloudpreveliodev --sku Basic -l germanywestcentral \
+  --public-network-enabled true --zone-redundancy disabled
+
+az acr build --registry cloudpreveliodev --image customerportal:v1 --file Dockerfile .  
+
+az acr login --name cloudpreveliodev
