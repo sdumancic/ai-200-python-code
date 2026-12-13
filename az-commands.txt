@@ -4,3 +4,12 @@ az acr create -g rg-ai-200-dev -n cloudpreveliodev --sku Basic -l germanywestcen
 az acr build --registry cloudpreveliodev --image customerportal:v1 --file Dockerfile .  
 
 az acr login --name cloudpreveliodev
+
+$GIT_PAT = Read-Host "Enter your GitHub PAT"
+read -rs "GIT_PAT?Enter your GitHub PAT: "; echo
+
+az acr task create --registry cloudpreveliodev --name customerportalbuild \
+  --context "https://github.com/sdumancic/ai-200-python-code.git#main" \
+  --file Dockerfile \
+  --image "customerportal:{{.Run.ID}}" \
+  --git-access-token $GIT_PAT
